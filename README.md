@@ -1,7 +1,7 @@
 # Dwij AI QA Automation Assignment
 
-This repository implements Part 1 of the assignment using Playwright Test and
-TypeScript. Part 2 (CSV data comparison) is not implemented yet.
+This repository implements both parts of the assignment using Playwright Test
+and TypeScript.
 
 ## Part 1: UI automation
 
@@ -29,13 +29,18 @@ the file path with another file under `tests/`).
 
 ### Structure
 
-- `src/data/` contains the data-driven login cases.
+- `src/data/` contains the data-driven login cases and Part 2 CSV fixtures.
+- `src/compare-records.ts` contains the record comparison logic.
+- `src/csv-loader.ts` loads CSV files as records.
 - `src/fixtures.ts` centralizes the authenticated-user setup.
 - `src/pages/` contains the screen-specific interactions and locators.
 - `auth.setup.ts` captures the standard-user state once for authenticated tests.
-- `tests/` contains the independently runnable scenarios.
+- `tests/` contains the independently runnable UI and data-comparison tests.
 - `playwright.config.ts` centralizes browser, base URL, timeouts, and failure
   artifacts.
+
+The code separates test scenarios, reusable page interactions, data loading,
+and comparison logic so each concern can be changed independently.
 
 ### Locator and wait strategy
 
@@ -62,14 +67,46 @@ still gets an isolated browser context. Checkout parses displayed amounts with
 - The default browser is Chromium; browser and base URL can be overridden with
   environment variables.
 
+## Part 2: CSV data comparison
+
+After installing dependencies, run the Part 2 tests with:
+
+```text
+npx playwright test tests/data-comparison.spec.ts
+```
+
+The comparison function returns data and does not print. For the included sample
+CSV files, its result is:
+
+```json
+{
+  "missing": ["P1004"],
+  "unexpected": ["P1006"],
+  "mismatched": [
+    {
+      "key": "P1003",
+      "field": "premium",
+      "expected": "980.00",
+      "actual": "890.00"
+    },
+    {
+      "key": "P1005",
+      "field": "status",
+      "expected": "Active",
+      "actual": "Cancelled"
+    }
+  ]
+}
+```
+
+`P1004` is missing from the actual data, and `P1006` appears only in the actual
+data. `P1003` has a different premium, and `P1005` has a different status.
+`P1001` and `P1002` are not reported because case differences in text and
+format differences in numerically equivalent premiums are ignored.
+
 ### AI assistance
 
 GitHub Copilot (Copilot SDK in VS Code) was used to review the assignment,
 scaffold the TypeScript Playwright project, and assist with the test
 implementation. The code should be understood and verified by the candidate
 before submission.
-
-### Remaining work
-
-Part 2, its CSV fixtures and loader, the sample comparison output, and the final
-README details for that part still need to be completed before submission.

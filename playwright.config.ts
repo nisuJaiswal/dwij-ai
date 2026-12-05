@@ -43,7 +43,11 @@ export default defineConfig({
     },
     {
       name: 'unauthenticated',
-      testMatch: [/login\.spec\.ts/, /performance-user\.spec\.ts/],
+      testMatch: [
+        /login\.spec\.ts/,
+        /performance-user\.spec\.ts/,
+        /data-comparison\.spec\.ts/,
+      ],
       use: {
         browserName,
         storageState: { cookies: [], origins: [] },

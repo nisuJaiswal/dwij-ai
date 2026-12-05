@@ -8,6 +8,7 @@
   "devDependencies": {
     "@playwright/test": "^1.52.0",
     "@types/node": "^22.15.3",
+    "csv-parse": "^7.0.3",
     "typescript": "^5.8.3"
   }
 }
