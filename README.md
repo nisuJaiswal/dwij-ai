@@ -32,6 +32,7 @@ the file path with another file under `tests/`).
 - `src/data/` contains the data-driven login cases.
 - `src/fixtures.ts` centralizes the authenticated-user setup.
 - `src/pages/` contains the screen-specific interactions and locators.
+- `auth.setup.ts` captures the standard-user state once for authenticated tests.
 - `tests/` contains the independently runnable scenarios.
 - `playwright.config.ts` centralizes browser, base URL, timeouts, and failure
   artifacts.
