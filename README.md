@@ -1,0 +1,74 @@
+# Dwij AI QA Automation Assignment
+
+This repository implements Part 1 of the assignment using Playwright Test and
+TypeScript. Part 2 (CSV data comparison) is not implemented yet.
+
+## Part 1: UI automation
+
+### Install and run
+
+1. `npm install`
+2. `npx playwright install chromium`
+3. `npm test`
+
+Use Node.js 20 or newer. If you select another browser with `BROWSER`, install
+that browser too (for example, `npx playwright install firefox`).
+
+Set `BASE_URL` to target another compatible deployment, or set `BROWSER` to
+`chromium`, `firefox`, or `webkit`. The defaults are the public SauceDemo site
+and Chromium. For example, in PowerShell:
+
+```powershell
+$env:BASE_URL = "https://www.saucedemo.com"
+$env:BROWSER = "chromium"
+npm test
+```
+
+To run one scenario file, use `npx playwright test tests/login.spec.ts` (replace
+the file path with another file under `tests/`).
+
+### Structure
+
+- `src/data/` contains the data-driven login cases.
+- `src/fixtures.ts` centralizes the authenticated-user setup.
+- `src/pages/` contains the screen-specific interactions and locators.
+- `tests/` contains the independently runnable scenarios.
+- `playwright.config.ts` centralizes browser, base URL, timeouts, and failure
+  artifacts.
+
+### Locator and wait strategy
+
+The tests use SauceDemo's `data-test` attributes for fields and product data,
+accessible roles for buttons, and exact text for page titles. These selectors
+are less tied to visual styling than CSS classes or element positions. Playwright's
+auto-waiting and web-first assertions wait for observable page conditions;
+there are no fixed sleeps. Screenshots and traces are retained on test failure.
+An authentication setup logs in once per run and saves the browser state under
+`.auth/`. Checkout and sorting restore that state using the `authenticatedPage`
+fixture. Login and performance-user tests use clean browser state. Each test
+still gets an isolated browser context. Checkout parses displayed amounts with
+`Number.parseFloat` and compares totals to two decimal places.
+
+### Assumptions
+
+- The public practice site's shared password is `secret_sauce`.
+- The invalid-password case uses `standard_user` with a deliberately incorrect
+  password.
+- Checkout uses the first two products currently displayed, so the expected
+  amount is read from the UI rather than hard-coded.
+- The checkout tax is expected to be 8% of the item total, rounded to the
+  nearest cent.
+- The default browser is Chromium; browser and base URL can be overridden with
+  environment variables.
+
+### AI assistance
+
+GitHub Copilot (Copilot SDK in VS Code) was used to review the assignment,
+scaffold the TypeScript Playwright project, and assist with the test
+implementation. The code should be understood and verified by the candidate
+before submission.
+
+### Remaining work
+
+Part 2, its CSV fixtures and loader, the sample comparison output, and the final
+README details for that part still need to be completed before submission.
