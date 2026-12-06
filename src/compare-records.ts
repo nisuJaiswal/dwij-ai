@@ -76,9 +76,9 @@ export function compare_records(
   keyColumn: string,
 ): ComparisonResult {
   const expectedByKey = indexRecords(expected, keyColumn, "expected");
-  console.log("Expected Records Indexed by Key:", expectedByKey);
+  // console.log("Expected Records Indexed by Key:", expectedByKey);
   const actualByKey = indexRecords(actual, keyColumn, "actual");
-  console.log("Actual Records Indexed by Key:", actualByKey);
+  // console.log("Actual Records Indexed by Key:", actualByKey);
   const missing: RecordValue[] = [];
   const unexpected: RecordValue[] = [];
   const mismatched: FieldMismatch[] = [];
@@ -97,22 +97,22 @@ export function compare_records(
       ...Object.keys(actualRecord),
     ]);
 
-    console.log("Fields to compare for key", key, ":", fields);
+    // console.log("Fields to compare for key", key, ":", fields);
     for (const field of fields) {
       if (field === keyColumn) {
         continue;
       }
 
       const expectedValue = expectedRecord[field];
-      console.log(
-        `Comparing field "${field}" for key "${key}": expected =`,
-        expectedValue,
-      );
+      // console.log(
+      //   `Comparing field "${field}" for key "${key}": expected =`,
+      //   expectedValue,
+      // );
       const actualValue = actualRecord[field];
-      console.log(
-        `Comparing field "${field}" for key "${key}": actual =`,
-        actualValue,
-      );
+      // console.log(
+      //   `Comparing field "${field}" for key "${key}": actual =`,
+      //   actualValue,
+      // );
 
       if (normalize(expectedValue) !== normalize(actualValue)) {
         mismatched.push({

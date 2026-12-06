@@ -5,16 +5,16 @@ import { loadCsvRecords } from "../src/csv-loader";
 
 const dataDirectory = path.join(__dirname, "..", "src", "data");
 
-test.only("compares the expected and actual policy CSV files", async () => {
+test("compares the expected and actual policy CSV files", async () => {
   const expected = await loadCsvRecords(
     path.join(dataDirectory, "expected.csv"),
   );
-  console.log("Expected Records:", expected);
+  // console.log("Expected Records:", expected);
   const actual = await loadCsvRecords(path.join(dataDirectory, "actual.csv"));
-  console.log("Actual Records:", actual);
+  // console.log("Actual Records:", actual);
 
   const result = compare_records(expected, actual, "policy_id");
-  console.log("Results: ", result);
+  // console.log("Results: ", result);
   expect(result).toEqual({
     missing: ["P1004"],
     unexpected: ["P1006"],
