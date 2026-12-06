@@ -104,9 +104,24 @@ data. `P1003` has a different premium, and `P1005` has a different status.
 `P1001` and `P1002` are not reported because case differences in text and
 format differences in numerically equivalent premiums are ignored.
 
-### AI assistance
+## What I would improve with more time
 
-GitHub Copilot (Copilot SDK in VS Code) was used to review the assignment,
-scaffold the TypeScript Playwright project, and assist with the test
-implementation. The code should be understood and verified by the candidate
-before submission.
+- **CI pipeline:** Run the suite on every push with GitHub Actions, upload the HTML report, screenshots and traces as artifacts, and run it on Chromium, Firefox and WebKit.
+- **Reporting:** Add the Playwright HTML reporter (or Allure) so failures are easier to read than the console `list` output.
+- **Sorting coverage:** Also cover price high to low and name A–Z / Z–A, using the same read-from-page approach.
+- **Money handling:** Parse amounts into integer cents instead of floating-point numbers, so total comparisons can't be affected by rounding.
+
+## AI assistance
+
+I used **GitHub Copilot in VS Code** for:
+
+- Scaffolding the initial TypeScript and Playwright project structure.
+- Drafting first versions of the page objects, the specs and the Part 2 comparison logic.
+
+What I did myself:
+
+- Reviewed every file and ran the full suite several times, including the slow-user test on its own, to check it passes reliably.
+- Checked that the tests actually fail when the behaviour is wrong, rather than only passing.
+- Edited the generated code for naming and structure, and wrote the assumptions and decisions in this README.
+
+I can walk through any part of the code and modify it live.
